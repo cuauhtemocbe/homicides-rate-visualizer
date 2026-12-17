@@ -18,7 +18,7 @@ describe('OdometerValue', () => {
     const { container } = render(<OdometerValue value={5} animate={false} />);
 
     const reelInner = container.querySelector('[aria-hidden="true"] > span > span');
-    expect(reelInner).toHaveStyle({ transform: 'translateY(-5em)' });
+    expect((reelInner as HTMLElement).style.transform).toBe('translateY(-5em)');
   });
 
   it('does not apply a transition class when animate is false', () => {

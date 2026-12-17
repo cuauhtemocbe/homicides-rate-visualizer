@@ -9,8 +9,9 @@ import { useSimulationStore } from '../../store/useSimulationStore';
 import { ComparisonChart } from './ComparisonChart';
 
 describe('ComparisonChart', () => {
-  // Recharts' ResponsiveContainer measures its DOM node via getBoundingClientRect,
-  // which jsdom always reports as 0x0 — stub it so the chart actually renders SVG lines.
+  // Recharts' ResponsiveContainer measures its DOM node via getBoundingClientRect
+  // (and, since recharts 3.11.3, also via clientWidth/clientHeight), which jsdom
+  // always reports as 0x0 — stub them so the chart actually renders SVG lines.
   beforeAll(() => {
     vi.stubGlobal(
       'ResizeObserver',
@@ -20,6 +21,8 @@ describe('ComparisonChart', () => {
         disconnect() {}
       },
     );
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(800);
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(500);
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
       width: 800,
       height: 500,
